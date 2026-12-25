@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0f14">
+  <title>Personal documentation — Profile console</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Profile console home">
+        <span class="brand-mark">P</span>
+        <span>PERSONAL<span class="brand-muted">.DOCS</span></span>
+      </a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#education"><span class="nav-icon">▤</span> Education</a>
+        <a class="nav-link" href="#experience"><span class="nav-icon">⌘</span> Experience</a>
+        <a class="nav-link" href="#notes"><span class="nav-icon">◇</span> Documentation</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="system-status"><span class="status-dot"></span><span>PROFILE ONLINE</span></div>
+        <div class="sidebar-version">LOCAL PROFILE SYSTEM <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>WORKSPACE</span><span class="crumb-separator">/</span><strong>PROFILE OVERVIEW</strong></div>
+        <div class="topbar-actions">
+          <span class="local-badge"><span class="status-dot"></span> LOCAL DATA</span>
+          <button class="button button-primary" id="open-manager" type="button"><span aria-hidden="true">＋</span> Edit / Manage Data</button>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section id="overview" class="profile-section" aria-labelledby="profile-name">
+          <div class="page-heading">
+            <div>
+              <div class="eyebrow">PERSONAL KNOWLEDGE BASE <span class="eyebrow-line"></span> <span id="updated-at">INITIALIZING</span></div>
+              <h1>PROFILE OVERVIEW</h1>
+              <p class="page-subtitle">Consistent, trusting the process, and willing to experiment.</p>
+            </div>
+            <span class="availability-pill"><span class="status-dot"></span><span id="availability">AVAILABLE</span></span>
+          </div>
+
+          <div class="profile-card panel">
+            <div class="avatar" id="avatar" aria-hidden="true">JD</div>
+            <div class="profile-copy">
+              <div class="profile-meta"><span class="record-id" id="profile-id">ID: PROFILE-001</span><span class="meta-divider">/</span><span id="profile-location">LOCATION</span></div>
+              <h2 id="profile-name">Loading profile…</h2>
+              <div class="profile-role" id="profile-role"></div>
+              <p class="profile-summary" id="profile-summary"></p>
+            </div>
+            <div class="profile-contact">
+              <span class="contact-label" id="social-media-label">SOCIAL MEDIA</span>
+              <a class="button button-primary social-link" id="instagram-link" href="#" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span> Instagram</a>
+              <button class="button button-quiet copy-button" id="copy-email" type="button">Copy email address</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Profile summary">
+            <article class="kpi-card panel"><span class="kpi-label">EDUCATION</span><div class="kpi-value" id="education-count">—</div><span class="kpi-detail">ACADEMIC RECORDS</span></article>
+            <article class="kpi-card panel"><span class="kpi-label">EXPERIENCE</span><div class="kpi-value" id="experience-count">—</div><span class="kpi-detail">CAREER ENTRIES</span></article>
+            <article class="kpi-card panel"><span class="kpi-label">DOCUMENTATION</span><div class="kpi-value" id="notes-count">—</div><span class="kpi-detail">SHARED NOTES</span></article>
+            <article class="kpi-card panel"><span class="kpi-label">CORE SKILLS</span><div class="kpi-value" id="skills-count">—</div><span class="kpi-detail">INDEXED TOPICS</span></article>
+          </div>
+        </section>
+
+        <section class="directory-section" aria-labelledby="directory-title">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow">RECORD INDEX <span class="eyebrow-line"></span> <span id="record-total">0 RECORDS</span></div>
+              <h2 id="directory-title">Explore the details</h2>
+            </div>
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Search records, tags, or keywords…" autocomplete="off" aria-label="Search records">
+              <kbd>CTRL K</kbd>
+            </label>
+          </div>
+          <div class="filter-toolbar">
+            <div class="filter-group" id="category-filters" aria-label="Filter by category">
+              <button type="button" class="filter-pill selected" data-category="all" aria-pressed="true">All records <span id="all-filter-count">0</span></button>
+              <button type="button" class="filter-pill" data-category="education" aria-pressed="false">Education</button>
+              <button type="button" class="filter-pill" data-category="experience" aria-pressed="false">Experience</button>
+              <button type="button" class="filter-pill" data-category="notes" aria-pressed="false">Documentation</button>
+            </div>
+            <div class="tag-filters" id="tag-filters" aria-label="Filter by tag"></div>
+          </div>
+
+          <div class="record-sections">
+            <section id="education" class="record-section" aria-labelledby="education-heading">
+              <div class="record-section-heading"><div class="section-title-wrap"><span class="section-marker marker-education"></span><h3 id="education-heading">Education</h3><span class="section-count" id="education-section-count">00</span></div><span class="section-caption">ACADEMIC HISTORY</span></div>
+              <div class="record-grid" id="education-list"></div>
+            </section>
+            <section id="experience" class="record-section" aria-labelledby="experience-heading">
+              <div class="record-section-heading"><div class="section-title-wrap"><span class="section-marker marker-experience"></span><h3 id="experience-heading">Experience</h3><span class="section-count" id="experience-section-count">00</span></div><span class="section-caption">CAREER HISTORY</span></div>
+              <div class="record-grid" id="experience-list"></div>
+            </section>
+            <section id="notes" class="record-section" aria-labelledby="notes-heading">
+              <div class="record-section-heading"><div class="section-title-wrap"><span class="section-marker marker-notes"></span><h3 id="notes-heading">Certificate Documentation</h3><span class="section-count" id="notes-section-count">00</span></div><span class="section-caption">REFERENCE MATERIAL</span></div>
+              <div class="record-grid" id="notes-list"></div>
+            </section>
+          </div>
+          <div class="empty-state panel" id="empty-state" hidden>
+            <span class="empty-icon">⌕</span>
+            <strong>No matching records</strong>
+            <span>Try a different search term or clear the active filters.</span>
+            <button class="button button-quiet" id="clear-filters" type="button">Clear filters</button>
+          </div>
+        </section>
+        <footer class="page-footer"><span>PERSONAL.DOCS <span class="footer-muted">/ PRIVATE BY DESIGN</span></span><span>STATIC PROFILE CONSOLE <span class="footer-muted">· NO BACKEND</span></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="manager-modal" hidden>
+    <section class="manager-dialog" role="dialog" aria-modal="true" aria-labelledby="manager-title">
+      <header class="modal-header">
+        <div><div class="eyebrow">LOCAL PROFILE SYSTEM <span class="eyebrow-line"></span> DATA TOOLS</div><h2 id="manager-title">Edit / Manage Data</h2><p>Changes are saved as a local draft in this browser.</p></div>
+        <button class="icon-button" id="close-manager" type="button" aria-label="Close data manager">×</button>
+      </header>
+      <div class="modal-toolbar">
+        <div class="manager-tabs" role="tablist" aria-label="Data type">
+          <button class="manager-tab active" type="button" role="tab" aria-selected="true" data-manager-type="education">Education</button>
+          <button class="manager-tab" type="button" role="tab" aria-selected="false" data-manager-type="experience">Experience</button>
+        </div>
+        <div class="data-actions">
+          <button class="button button-quiet" id="import-data" type="button">Import JSON</button>
+          <button class="button button-quiet" id="export-data" type="button">Export JSON</button>
+          <button class="button button-quiet reset-button" id="reset-data" type="button">Reset to source</button>
+          <input type="file" id="import-file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <div class="manager-body">
+        <aside class="item-sidebar">
+          <div class="item-list-heading"><span id="manager-list-label">EDUCATION RECORDS</span><button class="add-item-button" id="add-item" type="button">＋ New</button></div>
+          <div id="manager-item-list" class="manager-item-list"></div>
+        </aside>
+        <form class="item-form" id="item-form">
+          <div class="form-placeholder" id="form-placeholder"><span class="placeholder-icon">＋</span><strong>Select a record to edit</strong><span>or create a new entry to get started.</span></div>
+          <div class="form-content" id="form-content" hidden></div>
+        </form>
+      </div>
+      <footer class="modal-footer">
+        <span class="draft-state"><span class="status-dot"></span><span id="draft-status">DRAFT SAVED LOCALLY</span></span>
+        <button class="button button-quiet" id="cancel-manager" type="button">Close</button>
+      </footer>
+      <div class="modal-notice" id="modal-notice" role="status" aria-live="polite"></div>
+    </section>
+  </div>
+</body>
+</html>
