@@ -1,0 +1,151 @@
+{
+  "profile": {
+    "id": "PROFILE-001",
+    "name": "Jordan Lee",
+    "role": "Product-minded software engineer",
+    "location": "Portland, OR",
+    "summary": "I build thoughtful, reliable web products and enjoy turning complex systems into clear experiences. Currently focused on accessible interfaces, developer tooling, and pragmatic system design.",
+    "email": "jordan.lee@example.com",
+    "availability": "Open to opportunities"
+  },
+  "education": [
+    {
+      "id": "education-my20hy96",
+      "title": "Automotive Technology",
+      "period": "2024 - PRESENT",
+      "tags": [],
+      "gpa": "3.59",
+      "focus": "Automotive and Information Technology",
+      "notes": "",
+      "degree": "Automotive Technology",
+      "institution": "Polytechnic of Road Transport Safety"
+    },
+    {
+      "id": "education-my20fjp0",
+      "title": "",
+      "organization": "",
+      "period": "",
+      "tags": [],
+      "gpa": "",
+      "focus": "",
+      "notes": []
+    },
+    {
+      "id": "education-my20ebkx",
+      "title": "",
+      "organization": "",
+      "period": "",
+      "tags": [],
+      "gpa": "",
+      "focus": "",
+      "notes": []
+    },
+    {
+      "id": "edu-001",
+      "title": "B.S. Computer Science",
+      "degree": "B.S. Computer Science",
+      "institution": "Oregon State University",
+      "period": "2016 — 2020",
+      "gpa": "3.8 / 4.0",
+      "focus": "Human-computer interaction",
+      "notes": "Senior project: accessible campus navigation.",
+      "tags": [
+        "Computer Science",
+        "HCI",
+        "Accessibility"
+      ]
+    },
+    {
+      "id": "edu-002",
+      "title": "Certificate, Cloud Architecture",
+      "degree": "Certificate, Cloud Architecture",
+      "institution": "Online program",
+      "period": "2022",
+      "gpa": "",
+      "focus": "Distributed systems",
+      "notes": "Project-based coursework in cloud-native design.",
+      "tags": [
+        "Cloud",
+        "Architecture"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "experience-my20j4pi",
+      "title": "",
+      "organization": "",
+      "period": "",
+      "tags": [],
+      "stack": [],
+      "impact": []
+    },
+    {
+      "id": "exp-001",
+      "title": "Senior Software Engineer",
+      "organization": "Northstar Studio",
+      "period": "2023 — Present",
+      "stack": [
+        "TypeScript",
+        "React",
+        "Node.js",
+        "PostgreSQL"
+      ],
+      "impact": [
+        "Led a redesign that reduced task completion time by 28%.",
+        "Introduced accessible component patterns used across 4 product teams."
+      ]
+    },
+    {
+      "id": "exp-002",
+      "title": "Software Engineer",
+      "organization": "Fieldwork Labs",
+      "period": "2020 — 2023",
+      "stack": [
+        "JavaScript",
+        "Python",
+        "AWS",
+        "Docker"
+      ],
+      "impact": [
+        "Built a self-service reporting workflow for 1,200+ customers.",
+        "Improved API p95 latency by 35% through query and cache tuning."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-001",
+      "title": "Interface principles",
+      "period": "REFERENCE / 01",
+      "summary": "Make important actions obvious, keep feedback immediate, and treat keyboard access as a first-class interaction.",
+      "tags": [
+        "Design",
+        "Accessibility",
+        "Product"
+      ]
+    },
+    {
+      "id": "note-002",
+      "title": "Engineering defaults",
+      "period": "REFERENCE / 02",
+      "summary": "Prefer observable systems, small reversible changes, and documentation close to the code it explains.",
+      "tags": [
+        "Engineering",
+        "Systems",
+        "Documentation"
+      ]
+    }
+  ],
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "AWS",
+    "Accessibility"
+  ],
+  "updatedAt": "2026-12-24T20:27:22.508Z"
+}

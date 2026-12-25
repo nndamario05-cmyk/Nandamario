@@ -1,0 +1,193 @@
+{
+  "profile": {
+    "id": "My Profile",
+    "name": "Mohammad Nanda Mario",
+    "avatar": "./DSC03816.JPG",
+    "role": "Automotive Technology",
+    "location": "Jakarta, Indonesia",
+    "summary": "Starting from a technical background rooted in automotive technology, crossing disciplines during internships became the most valuable lesson shaping how I work. I trust every step of the process..",
+    "email": "nndamario05@gmail.com",
+    "instagram": "https://www.instagram.com/nnda2905",
+    "availability": "Open to opportunities"
+  },
+  "education": [
+    {
+      "id": "edu-001",
+      "title": "Elementary School",
+      "degree": "Elementary School",
+      "institution": "SDN 099 Bababakan Tarogong",
+      "period": "2012 — 2018",
+      "gpa": "",
+      "focus": "Primary Education",
+      "notes": "",
+      "tags": [
+        "Primary Education",
+        "Bandung"
+      ]
+    },
+    {
+      "id": "edu-002",
+      "title": "Junior High School",
+      "degree": "Junior High School",
+      "institution": "SMP Negeri 10 Bandung",
+      "period": "2018 — 2021",
+      "gpa": "",
+      "focus": "General Education",
+      "notes": ".",
+      "tags": [
+        "Secondary Education",
+        "Bandung"
+      ]
+    },
+    {
+      "id": "edu-003",
+      "title": "Vocational High School, Computer and Network Enggineering",
+      "degree": "Vocational High School Diploma (TKJ)",
+      "institution": "SMK Pasundan 1 Bandung",
+      "period": "2021 -",
+      "gpa": "",
+      "focus": "Computer and Network Engineering",
+      "notes": "Cousework and Hands-on practice in computer networking, system administration, and hardware troubleshooting.",
+      "tags": [
+        "Networking",
+        "Infrastructure",
+        "Troubleshooting"
+
+      ]
+    },
+    {
+      "id": "edu-004",
+      "title": "Ministry of Transportation cadets",
+      "degree": "Automotive Technology",
+      "institution": "Polytechnic of Road Transport Safety",
+      "period": "2024 —  Present",
+      "gpa": "3.59 / 4.0",
+      "focus": "Automotive and Information Technology",
+      "notes": "Senior project: accessible campus navigation.",
+      "tags": [
+        "Information Technology",
+        "Automotive",
+        "Public Speaking",
+        "Dicipline",
+        "Leadership"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "exp-001",
+      "title": "Internship (IT & Administration Support)",
+      "organization": "Kecamatan Bojongloa Kidul",
+      "period": "3 Months",
+      "stack": [
+        "Networking",
+        "Windows",
+        "Office Tools",
+        "Hardware Maintenance"
+      ],
+      "impact": [
+        "Supported daily office IT operations, device troubleshooting, and network connectivity in Bandung.",
+        "Assisted with document digitization and basic user support for local administrative staff."
+      ]
+    },
+    {
+      "id": "exp-002",
+      "title": "Internship (Field Operations & Infrastructure)",
+      "organization": "PT Haleyora Power (PLN Group)",
+      "period": "1 Week",
+      "stack": [
+        "Field Operations",
+        "Maintenance",
+        "Safety Compliance"
+      ],
+      "impact": [
+        "Observed utility maintenance workflows and field reporting procedures in Bandung.",
+        "Documented operational standards and coordination practices across support teams."
+      ]
+    },
+    {
+      "id": "exp-003",
+      "title": "Internship (Competency & Systems Support",
+      "organization": "Balai Pengembangan Kompetensi PUPR (BPSDM, Ministry of Public Works and Housing)",
+      "period": "3 Months",
+      "stack": [
+        "Networking",
+        "Hardware Maintenance",
+        "System Support"
+      ],
+      "impact": [
+        "Assisted technical and training support operations within a public-sector competency center in Bandung.",
+        "Prepared structured operational notes and supported readiness for internal facilities and systems."
+      ]
+    },
+    {
+      "id": "exp-004",
+      "title": "Teaching Factory — Motor Vehicle Inspector",
+      "organization": "Dinas Perhubungan Kota Tegal (Vehicle Testing Unit)",
+      "period": "1 Week",
+      "stack": [
+        "Vehicle Inspection",
+        "Safety Compliance",
+        "Diagnostic Checklists",
+        "Technical Reporting"
+      ],
+      "impact": [
+        "Assisted technical vehicle inspections and roadworthiness checks under official testing procedures.",
+        "Documented inspection findings and compliance notes clearly for operational verification",
+        "Applied structured checklist discipline that later reinforced cross-domain IT and asset auditing habits."
+      ]
+    },
+    {
+      "id": "exp-005",
+      "title": "Information Technology Apprenticeship",
+      "organization": "PT Hino Motors Sales Indonesia",
+      "period": "2026 — Present",
+      "stack": [
+        "IT ServiceDesk",
+        "IT Service Management",
+        "Asset Management",
+        "Security"
+      ],
+      "impact": [
+        "Streamlined ServiceDesk triage and ticket workflows.",
+        "Structured ticket routing and categorization so incidents reached the right technician PIC faster",
+        "Standardized asset tracking and security-aware support checklists adopted across operational/product teams."
+      ]
+    }
+  ],
+  "notes": [
+    {
+      "id": "note-001",
+      "title": "Interface principles",
+      "period": "REFERENCE / 01",
+      "summary": "Make important actions obvious, keep feedback immediate, and treat keyboard access as a first-class interaction.",
+      "tags": [
+        "Design",
+        "Accessibility",
+        "Product"
+      ]
+    },
+    {
+      "id": "note-002",
+      "title": "Engineering defaults",
+      "period": "REFERENCE / 02",
+      "summary": "Prefer observable systems, small reversible changes, and documentation close to the code it explains.",
+      "tags": [
+        "Engineering",
+        "Systems",
+        "Documentation"
+      ]
+    }
+  ],
+  "skills": [
+    "TypeScript",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Python",
+    "PostgreSQL",
+    "AWS",
+    "Accessibility"
+  ],
+  "updatedAt": ""
+}
