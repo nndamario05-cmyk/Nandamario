@@ -78,6 +78,18 @@ function normalizeData(value) {
         throw new Error(`Each ${collection} item needs a string id and title (item ${index + 1}).`);
       }
     });
+    value[collection] = value[collection].filter(item => {
+      const textFields = [
+        item.title, item.degree, item.organization, item.institution, item.issuer,
+        item.period, item.focus, item.gpa, item.notes, item.summary, item.body,
+        item.description, item.image
+      ];
+      const hasText = textFields.some(field => typeof field === "string" && field.trim());
+      const hasListContent = ["tags", "stack", "impact"].some(key =>
+        Array.isArray(item[key]) && item[key].some(entry => typeof entry === "string" && entry.trim())
+      );
+      return hasText || hasListContent;
+    });
   }
   return value;
 }
@@ -90,8 +102,10 @@ async function initialize() {
     }
 
     sourceData = normalizeData(await response.json());
-    data = clone(sourceData);
+    const savedDraft = localStorage.getItem(STORAGE_KEY);
+    data = savedDraft ? normalizeData(JSON.parse(savedDraft)) : clone(sourceData);
     render();
+    if (savedDraft) setText(elements.draftStatus, "DRAFT SAVED LOCALLY");
   } catch (error) {
     console.error("Profile data initialization failed:", error);
     document.querySelector("#profile-name").textContent = "Profile data unavailable";
@@ -158,7 +172,7 @@ function allRecords() {
 function searchableText(item) {
   return [
     item.title, item.organization, item.institution, item.period, item.degree, item.focus,
-    item.gpa, item.notes, item.summary, item.body,
+    item.gpa, item.notes, item.summary, item.body, item.issuer, item.image,
     ...(Array.isArray(item.tags) ? item.tags : []),
     ...(Array.isArray(item.stack) ? item.stack : []),
     ...(Array.isArray(item.impact) ? item.impact : [])
@@ -198,9 +212,32 @@ function createCard(item) {
   const titleWrap = document.createElement("div");
   const title = document.createElement("h4");
   title.className = "record-title";
-  title.textContent = text(item.title, text(item.degree, "Untitled"));
+  const titleText = text(item.title, text(item.degree, "Untitled"));
+  const emphasizedPhrases = ["Knowledge Sharing", "Thermoelectric"];
+let remainingText = titleText;
+
+while (remainingText) {
+  const match = emphasizedPhrases
+    .map(phrase => ({ phrase, index: remainingText.indexOf(phrase) }))
+    .filter(result => result.index >= 0)
+    .sort((a, b) => a.index - b.index)[0];
+
+  if (!match) {
+    title.append(document.createTextNode(remainingText));
+    break;
+  }
+
+  if (match.index > 0) {
+    title.append(document.createTextNode(remainingText.slice(0, match.index)));
+  }
+
+  const emphasis = document.createElement("em");
+  emphasis.textContent = match.phrase;
+  title.append(emphasis);
+  remainingText = remainingText.slice(match.index + match.phrase.length);
+}
   titleWrap.append(title);
-  const org = text(item.organization, item.institution || "");
+  const org = text(item.organization, text(item.institution, text(item.issuer, "")));
   if (org) {
     const organization = document.createElement("div");
     organization.className = "record-org";
@@ -215,6 +252,22 @@ function createCard(item) {
     top.append(period);
   }
   card.append(top);
+
+  if (item.category === "notes" && text(item.image)) {
+    const imageLink = document.createElement("a");
+    imageLink.className = "certificate-image-link";
+    imageLink.href = item.image;
+    imageLink.target = "_blank";
+    imageLink.rel = "noopener noreferrer";
+    imageLink.setAttribute("aria-label", `Open certificate image: ${text(item.title, "Untitled certificate")}`);
+    const image = document.createElement("img");
+    image.className = "certificate-image";
+    image.src = item.image;
+    image.alt = `Certificate: ${text(item.title, "Untitled")}`;
+    image.loading = "lazy";
+    imageLink.append(image);
+    card.append(imageLink);
+  }
 
   const detailValue = item.focus ? `FOCUS · ${item.focus}` :
     item.gpa ? `GPA · ${item.gpa}` : text(item.summary, text(item.body, text(item.notes)));
@@ -248,6 +301,7 @@ function createCard(item) {
   }
   return card;
 }
+
 
 function renderRecords() {
   const records = allRecords();
@@ -301,6 +355,7 @@ function showModalNotice(message, isError = false) {
 
 function persistDraft() {
   data.updatedAt = new Date().toISOString();
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
   setText(elements.draftStatus, "CHANGES ACTIVE");
   render();
 }
@@ -382,12 +437,18 @@ function renderItemForm(item) {
   elements.formContent.hidden = false;
   elements.formContent.replaceChildren();
   elements.formContent.append(field("TITLE / DEGREE", "title", item.title || item.degree || ""));
-  elements.formContent.append(field(managerType === "education" ? "INSTITUTION" : "ORGANIZATION", "organization", item.organization || item.institution || ""));
+  const organizationLabel = managerType === "education" ? "INSTITUTION" :
+    managerType === "notes" ? "ISSUER / INSTITUTION" : "ORGANIZATION";
+  elements.formContent.append(field(organizationLabel, "organization", item.organization || item.institution || item.issuer || ""));
   elements.formContent.append(field("PERIOD", "period", item.period || "", { placeholder: "2022 — Present" }));
   if (managerType === "education") {
     elements.formContent.append(field("GPA", "gpa", item.gpa || "", { placeholder: "3.9 / 4.0" }));
     elements.formContent.append(field("FOCUS", "focus", item.focus || ""));
     elements.formContent.append(field("NOTES", "notes", item.notes || "", { full: true, multiline: true }));
+    elements.formContent.append(field("TAGS (comma separated)", "tags", (item.tags || []).join(", "), { full: true }));
+  } else if (managerType === "notes") {
+    elements.formContent.append(field("CERTIFICATE IMAGE (path or URL)", "image", item.image || "", { placeholder: "./certificate-name.jpg", full: true }));
+    elements.formContent.append(field("DESCRIPTION", "summary", item.summary || item.description || "", { full: true, multiline: true, rows: 4 }));
     elements.formContent.append(field("TAGS (comma separated)", "tags", (item.tags || []).join(", "), { full: true }));
   } else {
     elements.formContent.append(field("STACK / TAGS (comma separated)", "tags", (item.stack || item.tags || []).join(", "), { full: true }));
@@ -417,6 +478,7 @@ function createNewItem() {
     tags: []
   };
   if (managerType === "education") Object.assign(item, { gpa: "", focus: "", notes: [] });
+  else if (managerType === "notes") Object.assign(item, { issuer: "", summary: "", image: "", tags: [] });
   else Object.assign(item, { stack: [], impact: [] });
   data[managerType].unshift(item);
   selectedId = item.id;
@@ -456,6 +518,13 @@ function saveCurrentForm(event) {
     item.notes = String(values.notes || "").trim();
     item.tags = parseList(values.tags);
     delete item.organization;
+  } else if (managerType === "notes") {
+    item.issuer = String(values.organization || "").trim();
+    item.summary = String(values.summary || "").trim();
+    item.image = String(values.image || "").trim();
+    item.tags = parseList(values.tags);
+    delete item.organization;
+    delete item.institution;
   } else {
     item.organization = String(values.organization || "").trim();
     item.stack = parseList(values.tags);
