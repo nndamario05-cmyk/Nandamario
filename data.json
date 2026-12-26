@@ -8,7 +8,7 @@
     "summary": "Starting from a technical background rooted in automotive technology, crossing disciplines during internships became the most valuable lesson shaping how I work. I trust every step of the process.",
     "email": "nndamario05@gmail.com",
     "instagram": "https://www.instagram.com/nnda2905",
-    "availability": "Open to opportunities"
+    "availability": ""
   },
   "education": [
     {
@@ -158,33 +158,71 @@
   "notes": [
     {
       "id": "note-001",
-      "title": "Interface principles",
-      "period": "REFERENCE / 01",
-      "summary": "Make important actions obvious, keep feedback immediate, and treat keyboard access as a first-class interaction.",
+      "title": "Dare to Dream: Out Journey to Reach the World ",
+      "period": "2024",
+      "summary": "",
+      "image": "Sertifikat 1.png",
       "tags": [
-        "Design",
-        "Accessibility",
-        "Product"
+        
       ]
     },
     {
       "id": "note-002",
-      "title": "Engineering defaults",
-      "period": "REFERENCE / 02",
+      "title": "LIterasi Digital : Produktivitas dan Kreativitas Mahasiswa",
+      "period": "2025",
       "summary": "Prefer observable systems, small reversible changes, and documentation close to the code it explains.",
+      "image": "Sertifikat 2.png",
       "tags": [
-        "Engineering",
-        "Systems",
-        "Documentation"
+        
+      ]
+    },
+    {
+      "id": "note-003",
+      "title": "Knowledge Sharing Kolaborasi Antara Kedutaan Besar RI Deen Haag, Badan Pengembangan SDM Perhubungan",
+      "period": "2025",
+      "summary": "",
+      "image": "Setifikat 3.png",
+      "tags": [
+        
+      ]
+    },
+    {
+      "id": "note-004",
+      "title": "Mengenal Lebih Dekat Peran Atase Perhubungan & Potret Sistem Transportasi Darat di Belanda",
+      "period": "2025",
+      "summary": "",
+      "image": "Sertifikat 4.png",
+      "tags": [
+       
+      ]
+    },
+    {
+      "id": "note-005",
+      "title": "Sistem Pendingin dan Peredeksi Emisi Gas Buang Terintegrasi Berbasis Thermoelectric pada Kendaraan Bermotor",
+      "period": "2025",
+      "summary": "",
+      "image": "Sertifikat 5.png",
+      "tags": [
+        
+      ]
+    },
+    {
+      "id": "note-006",
+      "title": "International Executive Seminar on Aviation Human Capital - Ministry of Transportation",
+      "period": "2026",
+      "summary": "",
+      "image": "Sertifikat 6.png",
+      "tags": [
+        
       ]
     }
   ],
   "skills": [
-    "TypeScript",
-    "JavaScript",
-    "React",
-    "Node.js",
-    "Python",
+    "Automotive",
+    "ServiceDesk",
+    "Public Speaking",
+    "Networking",
+    "Technology",
     "PostgreSQL",
     "AWS",
     "Accessibility"
